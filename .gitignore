@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+venv/
+.pytest_cache/
+
+# Model weights (python download_models.py)
+*.pt
+
+# Pipeline output and caches
+data/
+.cache/
+input_videos/uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# NBA broadcast clips (not openly licensed); see input_videos/CREDITS.md
+input_videos/video_*.mp4

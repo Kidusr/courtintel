@@ -1,0 +1,8 @@
+# Minimal set for the unit tests (see .github/workflows/tests.yml)
+numpy>=1.23
+opencv-python-headless>=4.8
+scipy>=1.10
+scikit-learn>=1.1
+pandas>=2.0
+supervision==0.25.1
+pytest>=7

@@ -1,0 +1,21 @@
+# Versions are minimums; tested with the versions in the comments (Python 3.11, macOS / Apple MPS).
+
+# Pipeline
+numpy>=1.23           # 1.23.5
+opencv-python>=4.8    # 4.10.0
+torch>=2.2            # 2.14.0 — CUDA or Apple MPS is used automatically when available
+ultralytics>=8.3      # 8.4.155
+supervision==0.25.1   # ByteTrack API changes in later releases
+scikit-learn>=1.1     # team colours (K-Means)
+scipy>=1.10           # team spacing (convex hull)
+av>=11                # H.264 video output
+
+# Dashboard
+streamlit>=1.30
+plotly>=5.9
+pandas>=2.0
+
+# download_models.py
+gdown>=5.0
+
+# Training notebooks only: pip install roboflow
