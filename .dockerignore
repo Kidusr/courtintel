@@ -1,0 +1,8 @@
+frontend/
+models/*.pt
+data/
+.cache/
+*.mp4
+.git
+__pycache__/
+.DS_Store
