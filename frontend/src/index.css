@@ -1,0 +1,50 @@
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #0f1012; color-scheme: dark; }
+  body {
+    @apply bg-night text-chalk font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { @apply font-display uppercase; font-weight: 700; letter-spacing: 0.01em; line-height: 1; }
+  ::selection { background: #ff6b2c; color: #0f1012; }
+  button { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .kicker { @apply font-display uppercase text-dim text-[13px] font-600; letter-spacing: 0.14em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .panel { @apply bg-panel border border-line rounded; }
+  .chip {
+    @apply font-display uppercase text-[13px] tracking-[0.08em] px-2.5 py-1 rounded-sm border border-line text-dim
+           hover:text-chalk hover:border-faint transition-colors;
+  }
+  .chip-on { @apply bg-chalk text-night border-chalk hover:text-night; }
+  .btn {
+    @apply font-display uppercase tracking-[0.1em] text-sm font-700 px-4 py-2 rounded-sm bg-ball text-night
+           hover:brightness-110 active:translate-y-px transition;
+  }
+  .btn-ghost { @apply bg-transparent text-chalk border border-line hover:border-chalk; }
+  .link { @apply underline decoration-faint underline-offset-2 hover:decoration-chalk; }
+  .led { @apply font-display text-led num; text-shadow: 0 0 12px rgba(255, 181, 71, 0.35); }
+}
+
+video { background: #000; }
+
+/* A faint court-line texture behind the page header. */
+.arena-lines {
+  background-image:
+    radial-gradient(circle at 50% 120%, transparent 0 139px, rgba(239,234,224,.05) 140px 141px, transparent 142px),
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(239,234,224,.05) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
