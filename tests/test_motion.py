@@ -2,7 +2,7 @@
 import numpy as np
 
 from pipeline import ball
-from speed_and_distance_calculator import SpeedAndDistanceCalculator
+from pipeline.motion import SpeedAndDistanceCalculator
 
 FPS = 30
 

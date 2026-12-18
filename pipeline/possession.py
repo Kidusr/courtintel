@@ -1,8 +1,6 @@
-import sys 
-sys.path.append('../')
-from utils.bbox_utils import measure_distance, get_center_of_bbox
+from .geometry import measure_distance, get_center_of_bbox
 
-class BallAquisitionDetector:
+class BallAcquisitionDetector:
     """
     Detects ball acquisition by players in a basketball game.
 
@@ -14,7 +12,7 @@ class BallAquisitionDetector:
 
     def __init__(self):
         """
-        Initialize the BallAquisitionDetector with default thresholds.
+        Initialize the BallAcquisitionDetector with default thresholds.
 
         Attributes:
             possession_threshold (int): Maximum distance (in pixels) at which

@@ -5,19 +5,14 @@ Only quantities the pipeline can actually observe are computed: positions, dista
 court-zone occupancy, team spacing, possession, passes and interceptions. Possession-based
 numbers are only as good as ball detection, so coverage figures are reported alongside them.
 """
-import os
-import sys
-
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from ball_aquisition import BallAquisitionDetector  # noqa: E402
-from pass_and_interception_detector import PassAndInterceptionDetector  # noqa: E402
-from speed_and_distance_calculator import SpeedAndDistanceCalculator  # noqa: E402
-from analytics.spacing import SpacingAnalyzer  # noqa: E402
-from analytics.tactical_zones import TacticalZoneAnalyzer  # noqa: E402
-
-from . import insights  # noqa: E402
+from . import insights
+from .motion import SpeedAndDistanceCalculator
+from .passes import PassAndInterceptionDetector
+from .possession import BallAcquisitionDetector
+from .spacing import SpacingAnalyzer
+from .zones import TacticalZoneAnalyzer
 from .court import COURT_LENGTH_M, COURT_WIDTH_M, to_court  # noqa: E402
 
 SPEED_BANDS_KMH = {"walk": (0, 7), "jog": (7, 14), "run": (14, 20), "sprint": (20, 99)}
@@ -58,7 +53,7 @@ def compute(tracks, team_of, homographies, ball_boxes, ball_detected, fps):
     # Possession, passes, interceptions (image-space boxes).
     player_tracks = [{tid: {"bbox": b} for tid, b in frame.items()} for frame in tracks]
     ball_tracks = [{1: {"bbox": b}} if b is not None else {} for b in ball_boxes]
-    holder = BallAquisitionDetector().detect_ball_possession(player_tracks, ball_tracks)
+    holder = BallAcquisitionDetector().detect_ball_possession(player_tracks, ball_tracks)
     pid = PassAndInterceptionDetector()
     passes = pid.detect_passes(holder, assignment)
     interceptions = pid.detect_interceptions(holder, assignment)

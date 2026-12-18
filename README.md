@@ -301,10 +301,6 @@ every push.
 ```
 ├── main.py                         CLI entry point (python main.py VIDEO)
 ├── pipeline/                       detection, tracking, mapping, analytics, rendering
-├── speed_and_distance_calculator/  speed and distance from court positions
-├── ball_aquisition/                ball-holder assignment
-├── pass_and_interception_detector/ pass and steal detection
-├── analytics/                      court zones and spacing helpers
 ├── dashboard/app.py                Streamlit analyst dashboard
 ├── frontend/                       React + Vite + Tailwind web app
 │   └── src/arcade/                 game engine and synthesised audio
