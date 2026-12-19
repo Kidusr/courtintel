@@ -10,7 +10,6 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
-[![Tests](https://github.com/Kidusr/courtintel/actions/workflows/tests.yml/badge.svg)](https://github.com/Kidusr/courtintel/actions/workflows/tests.yml)
 
 ![Film room](docs/film-room.png)
 
